@@ -1,6 +1,7 @@
 ### Set up your environment
 
 On managed machines(including CUDA) without sudo privilege:
+
 1. Use Python3 only
 2. Install virtualenv/venv
 3. Create a virtual environment and activate it. So we don't mess with system distributed binary/packages.
