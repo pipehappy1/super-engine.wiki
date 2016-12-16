@@ -55,9 +55,11 @@ After you run the code above, you can see some files saved on disk in directory 
 In model complex as neural network, there are so many knobs you can turn for hyper-parameter tuning.
 We list commonly seen ones here:
 + kernel size/map size, `N.Conv2d(filter_size=(5,5), subsample=(2,2), output_feature=32)`
-+ weight initialization, ``
++ weight initialization, `init.XavierInit()`
 + learning rate/momentum, `network.learningRate=0.1`
 + weight decay, `network.regulator.weight_decay=0.0005`
++ batch normalization, `N.BatchNormalization()`
++ dropout, 
 
 You need to do `network.build(reload=True)` after you change some of these parameters (The piece `reload=True` ensure we keep the trained parameters). 
 
