@@ -6,7 +6,20 @@ On managed machines(including CUDA) without sudo privilege:
 2. Install virtualenv/venv
 3. Create a virtual environment and activate it. So we don't mess with system distributed binary/packages.
 4. Install numpy and Theano.
+5. Put [cudnn](https://developer.nvidia.com/cudnn) library onto your library search path.
+6. Configure Theano by putting the .theanorc file into your home directory.
 5. Local data set upon request(MNIST, CIFAR10/100, SVHN and ImageNet).
+
+.theanorc
+
+    [global]
+    device = gpu
+    floatX = float32
+    optimizer_including="local_ultra_fast_sigmoid"
+
+    [nvcc]
+    flags=-D_FORCE_INLINES
+    optimizer_including=cudnn
 
 ### Track your progress on Trello
 About work flow on Trello:
